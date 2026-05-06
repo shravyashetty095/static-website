@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaTech Solutions</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <h2>NovaTech</h2>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <!-- changed to anchor so it can navigate -->
+    <a class="btn" href="#contact" aria-label="Get Started">Get Started</a>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <h1>Build Modern Websites Faster</h1>
+    <p>We help startups create beautiful and high-performing web applications.</p>
+    <!-- changed to anchor so it can navigate -->
+    <a class="btn btn-ghost" href="#services" aria-label="Explore More">Explore More</a>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="features">
+    <div class="card">
+      <h3>⚡ Fast Performance</h3>
+      <p>Optimized websites for best speed and user experience.</p>
+    </div>
+
+    <div class="card">
+      <h3>🎨 Modern Design</h3>
+      <p>Clean and responsive UI for all devices.</p>
+    </div>
+
+    <div class="card">
+      <h3>🚀 Easy Deployment</h3>
+      <p>Deploy quickly using GitHub and Netlify.</p>
+    </div>
+  </section>
+
+  <!-- Services (new) -->
+  <section id="services" class="container">
+    <div class="section-title">
+      <h2>Services</h2>
+      <p>What we offer</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h4>Web Development</h4>
+        <p>Custom web apps built with performance in mind.</p>
+      </div>
+      <div class="card">
+        <h4>UI/UX Design</h4>
+        <p>Polished interfaces and interaction design.</p>
+      </div>
+      <div class="card">
+        <h4>Maintenance</h4>
+        <p>Ongoing support and optimization.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / Contact -->
+  <footer id="contact">
+    <p>© 2026 NovaTech Solutions | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // smooth scrolling with header offset and active link handling
+    const header = document.querySelector('header.navbar');
+    const navLinks = document.querySelectorAll('header.navbar nav a');
+
+    function headerHeight() {
+      return header ? header.getBoundingClientRect().height : 0;
+    }
+
+    // handle fragment clicks (anchors beginning with #)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', e => {
+        const targetId = anchor.getAttribute('href').slice(1);
+        const target = document.getElementById(targetId);
+        if (!target) return; // allow normal behavior if target not found
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - headerHeight() - 12;
+        window.scrollTo({ top, behavior: 'smooth' });
+        // update URL hash without immediate jump
+        history.pushState(null, '', '#' + targetId);
+        // update active nav (if the clicked link is in the navbar)
+        navLinks.forEach(n => n.classList.toggle('active', n.getAttribute('href') === '#' + targetId));
+      });
+    });
+
+    // highlight active nav item while scrolling (keeps your existing behavior)
+    const sections = document.querySelectorAll('section[id], footer[id]');
+    function onScroll() {
+      const scrollPos = window.scrollY + headerHeight() + 20;
+      let currentId = '';
+      sections.forEach(sec => {
+        if (sec.offsetTop <= scrollPos) currentId = sec.id;
+      });
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + currentId));
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('load', onScroll);
+  </script>
